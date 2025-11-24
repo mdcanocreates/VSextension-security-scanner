@@ -1,0 +1,88 @@
+{
+  "name": "vscode-extension-security-scanner",
+  "displayName": "Extension Security Scanner",
+  "description": "Detect security risks, secret leaks, and suspicious behavior in your VS Code extensions",
+  "version": "0.1.0",
+  "publisher": "extension-security",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extensionScanner.scanAll",
+        "title": "Security Scanner: Scan All Extensions"
+      },
+      {
+        "command": "extensionScanner.showReport",
+        "title": "Security Scanner: Show Report"
+      },
+      {
+        "command": "extensionScanner.scanSingle",
+        "title": "Security Scanner: Scan Single Extension"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "extension-security",
+          "title": "Extension Security",
+          "icon": "resources/shield.svg"
+        }
+      ]
+    },
+    "views": {
+      "extension-security": [
+        {
+          "type": "webview",
+          "id": "extensionScanner.sidebar",
+          "name": "Security Report"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Extension Security Scanner",
+      "properties": {
+        "extensionScanner.autoScanOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan extensions when VS Code starts"
+        },
+        "extensionScanner.riskThreshold": {
+          "type": "number",
+          "default": 70,
+          "description": "Risk score threshold for alerts (0-100)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack --mode development",
+    "watch": "webpack --mode development --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.2.2",
+    "@babel/parser": "^7.23.6",
+    "glob": "^10.3.10"
+  }
+}
+
